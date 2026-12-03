@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainletter — the last-letter word chain game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E9B44C'/%3E%3Ctext x='32' y='45' font-size='36' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230F1B26'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ MENU / HOW TO PLAY ============ -->
+  <section id="screen-menu" class="screen active">
+    <h1 class="game-title">CHAINLETTE<span class="tail">R</span></h1>
+    <p class="tagline">Every word begins with the <strong>last letter</strong> of the word before it.<br>
+    How long can you keep the chain alive?</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>LINK.</strong> Type a word that starts with the glowing last letter
+          of the word before it. PLANET ends in <strong>T</strong>, so TIGER links.</li>
+        <li><strong>BEAT THE FUSE.</strong> Link before the fuse bar empties to grow your
+          combo, up to <strong>×5</strong>. The fuse gets shorter as your chain grows.</li>
+        <li><strong>GAMBLE THE TAIL.</strong> End a word on <span class="jackpot-word">J, Q, X, Z, K, V or Y</span>
+          for a <strong>+5 Jackpot</strong> — but the next word must start with that letter.</li>
+      </ol>
+    </div>
+
+    <p class="controls-line"><b>90 seconds</b> · every word plays once · words are 3+ letters,
+      common words only, no names<br>
+      <b>Type</b> the word · <b>Enter</b> links it · <b>?</b> hint (3 per round, costs your combo) ·
+      <b>M</b> mute</p>
+
+    <button id="play-button" class="big-button" type="button">▶ PLAY</button>
+    <p class="best-line" id="best-line">Best score: <strong>0</strong></p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen">
+    <div class="hud">
+      <div class="hud-box grow">
+        <span class="hud-label">Time</span>
+        <span class="hud-value" id="time-value">90</span>
+        <div class="bar"><div id="time-fill"></div></div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Score</div>
+        <div class="hud-value" id="score-value">0</div>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Combo</span>
+        <span class="hud-value" id="combo-value">×1</span>
+        <div class="bar"><div id="fuse-fill"></div></div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">Links</div>
+        <div class="hud-value" id="links-value">0</div>
+      </div>
+    </div>
+
+    <div class="chain-zone" id="chain-zone"></div>
+
+    <p class="next-prompt" id="next-prompt"></p>
+    <p class="feedback-line" id="feedback"></p>
+
+    <div class="entry-row" id="entry-row">
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="TYPE A WORD" aria-label="Type a word">
+      <button id="link-button" type="button">LINK ⏎</button>
+      <button id="hint-button" type="button">Hint (3)</button>
+    </div>
+  </section>
+
+  <!-- ============ ROUND END ============ -->
+  <section id="screen-end" class="screen">
+    <h2 class="end-title">TIME UP</h2>
+    <p class="end-score">Final score <strong id="final-score">0</strong></p>
+    <div class="end-grade" id="final-grade">B</div>
+    <p class="end-grade-line" id="final-grade-line"></p>
+    <p class="new-best" id="new-best"></p>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">Links</div><div class="stat-value" id="stat-links">0</div></div>
+      <div class="stat-box"><div class="stat-label">Longest word</div><div class="stat-value" id="stat-longest">—</div></div>
+      <div class="stat-box"><div class="stat-label">Best link</div><div class="stat-value" id="stat-best-link">—</div></div>
+      <div class="stat-box"><div class="stat-label">Best combo</div><div class="stat-value" id="stat-best-combo">×1</div></div>
+    </div>
+
+    <p class="end-chain" id="end-chain"></p>
+
+    <button id="again-button" class="big-button" type="button">↻ PLAY AGAIN</button>
+    <p class="controls-line" style="margin-top:16px">or press <b>R</b> to restart instantly</p>
+  </section>
+
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
